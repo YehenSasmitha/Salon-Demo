@@ -689,6 +689,33 @@
     </div>
 
 
+    <script>
+                // Enable Tap-to-Reveal on iOS Safari for Service Cards
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isAlreadyActive = this.classList.contains('active');
+
+                // Close any other open card first
+                serviceCards.forEach(c => c.classList.remove('active'));
+
+                // Toggle the tapped card
+                if (!isAlreadyActive) {
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Close active card when tapping anywhere else on the page
+        document.addEventListener('click', function() {
+            serviceCards.forEach(c => c.classList.remove('active'));
+        });
+
+    </script>
+
+
 
 
 
