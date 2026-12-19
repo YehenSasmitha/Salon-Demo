@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Signature Services — Ivy Beauty &amp; Bubbles Sheraton</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <div class="top-hairline"></div>
+
+  <!-- 1. STICKY TOP HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title gold-gradient-text">Ivy Beauty &amp; Bubbles</span>
+        <span class="brand-sub">Sheraton</span>
+      </a>
+      <div class="header-actions">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#packages" class="nav-link">Packages</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open Service Bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Service Bag</span>
+          <span class="bag-badge" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="container hero">
+      <p class="eyebrow">Ivy Beauty &amp; Bubbles Sheraton</p>
+      <h1 class="hero-title gold-gradient-text">Our Signature Services</h1>
+      <p class="hero-subtitle">
+        Curated hair, skin, nail, and bridal rituals crafted for women who appreciate quiet luxury, expert artistry, and timeless elegance.
+      </p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>14+</strong> Luxury Treatments</span>
+        <span class="stat-pill"><strong>5★</strong> Senior Stylists</span>
+        <span class="stat-pill"><strong>100%</strong> Authentic Products</span>
+      </div>
+    </section>
+
+    <!-- 3 & 4. FILTERS, SEARCH, SORT & SERVICES GRID -->
+    <section class="container" id="services">
+      <div class="toolbar">
+        <div class="filter-pills no-scrollbar" id="filterPills"></div>
+
+        <div class="controls-group">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search treatments..."
+              aria-label="Search treatments"
+            />
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort services">
+            <option value="popular">Sort: Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="duration">Duration: Shortest First</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-count" id="resultsCount">Showing 12 services</p>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- 5. SIGNATURE PACKAGES HIGHLIGHT -->
+    <section class="packages-section" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Curated Bundles</p>
+          <h2 class="section-title gold-gradient-text">Signature Packages</h2>
+          <p class="section-desc">
+            Indulge in our thoughtfully paired bridal and pamper experiences with exclusive bundle savings.
+          </p>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Ivy Beauty &amp; Bubbles Sheraton</h3>
+          <p class="footer-text">
+            A serene, women-only luxury grooming sanctuary delivering precision hair artistry, radiant skincare, and bespoke bridal styling.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Opening Hours</h3>
+          <p class="footer-text">
+            Monday – Friday: 9:30 AM – 7:30 PM<br />
+            Saturday – Sunday: 9:00 AM – 8:00 PM<br />
+            Public Holidays: By Appointment
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Location &amp; Contact</h3>
+          <p class="footer-text">
+            No. 24 Sheraton Promenade, Colombo 03<br />
+            Phone / WhatsApp: +94 77 000 0000<br />
+            Email: hello@ivybeautysheraton.lk
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> Ivy Beauty &amp; Bubbles Sheraton. All rights reserved.</span>
+        <span>Luxury Women’s Salon &amp; Spa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. SERVICE DETAILS MODAL -->
+  <div class="overlay" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalServiceName">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Close modal">&times;</button>
+      <div id="detailsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 7. SLIDE-OUT SERVICE BAG DRAWER -->
+  <div class="drawer-overlay" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Service Bag">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title gold-gradient-text">Service Bag</h2>
+        <button type="button" class="modal-close" style="position:static;" id="closeBagDrawer" aria-label="Close bag">&times;</button>
+      </div>
+      <div class="drawer-body" id="bagItemsList"></div>
+      <div class="drawer-footer">
+        <div class="summary-row">
+          <span>Selected Treatments</span>
+          <strong id="bagTotalCount">0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Duration</span>
+          <strong id="bagTotalDuration">0 mins</strong>
+        </div>
+        <div class="summary-total">
+          <span>Total Price</span>
+          <strong class="gold-gradient-text" id="bagTotalPrice">LKR 0</strong>
+        </div>
+        <button type="button" class="btn-gradient" style="width:100%; padding:14px;" id="proceedToBookBtn">
+          Proceed to Book
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PROCEED TO BOOK CONFIRMATION MODAL -->
+  <div class="overlay" id="bookConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card" style="text-align:center;">
+      <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close">&times;</button>
+      <p class="eyebrow">Ready to Reserve</p>
+      <h2 class="gold-gradient-text" id="confirmTitle" style="font-family:var(--font-serif);font-size:1.75rem;margin-bottom:10px;">
+        Your Bag is Ready!
+      </h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:18px;">
+        Your selected services are saved in your Service Bag. Continue to the Booking Page to pick your stylist, date, and preferred time slot.
+      </p>
+      <div class="checklist-box" style="text-align:left;" id="confirmSummaryBox"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn-outline" style="padding:12px;" id="continueBrowsingBtn">Keep Browsing</button>
+        <button type="button" class="btn-gradient" style="padding:12px;" id="clearAndDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ivy_sheraton_service_bag_v1';
+
+      const CATEGORIES = ['All', 'Hair', 'Skin & Facials', 'Nails', 'Bridal', 'Packages'];
+
+      const SERVICES = [
+        {
+          id: 'h1',
+          name: 'Signature Precision Haircut & Blowdry',
+          category: 'Hair',
+          duration: 60,
+          price: 4800,
+          popular: true,
+          desc: 'Bespoke consultation, botanical scalp wash, precision cut, and silky blowout tailored to your face shape.',
+          included: ['Style & face-shape consultation', 'Botanical shampoo & head massage', 'Precision cut & layering', 'Salon silk blowout finish']
+        },
+        {
+          id: 'h2',
+          name: 'Dimensional Balayage & Gloss',
+          category: 'Hair',
+          duration: 150,
+          price: 24500,
+          popular: true,
+          desc: 'Hand-painted sunlit dimension finished with a bond-protecting gloss toner for effortless luminosity.',
+          included: ['Custom tone formulation', 'Bond-building lightener', 'Glossing toner treatment', 'Express blowdry styling']
+        },
+        {
+          id: 'h3',
+          name: 'Keratin Smoothing Infusion',
+          category: 'Hair',
+          duration: 120,
+          price: 19500,
+          popular: false,
+          desc: 'Deep botanical keratin treatment that tames frizz, repairs dryness, and delivers mirror shine up to 4 months.',
+          included: ['Clarifying detox wash', 'Keratin infusion sealing', 'Thermal lock finishing', 'Aftercare guidance']
+        },
+        {
+          id: 's1',
+          name: '24K Gold Radiance Facial',
+          category: 'Skin & Facials',
+          duration: 75,
+          price: 10500,
+          popular: true,
+          desc: 'Illuminating anti-aging facial with gentle exfoliation, gold leaf serum mask, and firming massage.',
+          included: ['Double cleanse & warm steam', 'Enzyme micro-exfoliation', '24K gold radiance mask', 'Neck & shoulder acupressure']
+        },
+        {
+          id: 's2',
+          name: 'Hydra-Boost Deep Cleanse Facial',
+          category: 'Skin & Facials',
+          duration: 60,
+          price: 7900,
+          popular: false,
+          desc: 'Ultrasonic pore refinement and hyaluronic acid infusion designed for dewy, glass-skin clarity.',
+          included: ['Ultrasonic pore cleanse', 'Gentle extraction', 'Hyaluronic serum infusion', 'Soothing LED light therapy']
+        },
+        {
+          id: 's3',
+          name: 'Vitamin C Brightening Glow Peel',
+          category: 'Skin & Facials',
+          duration: 45,
+          price: 6800,
+          popular: false,
+          desc: 'Gentle resurfacing treatment that fades dullness, evens skin tone, and boosts natural radiance.',
+          included: ['pH-balanced skin prep', 'Vitamin C botanical peel', 'Cooling recovery mask', 'SPF finishing shield']
+        },
+        {
+          id: 'n1',
+          name: 'Luxury Gel Manicure & Cuticle Care',
+          category: 'Nails',
+          duration: 50,
+          price: 4200,
+          popular: true,
+          desc: 'Precision nail shaping, warm towel soak, gentle cuticle care, builder base, and high-gloss gel colour.',
+          included: ['Nail shaping & buffing', 'Warm towel soak', 'Cuticle conditioning oil', 'Long-wear gel polish']
+        },
+        {
+          id: 'n2',
+          name: 'Royal Spa Pedicure & Reflexology',
+          category: 'Nails',
+          duration: 65,
+          price: 5600,
+          popular: false,
+          desc: 'Mineral foot bath, aromatic sugar scrub, heel smoothing, and restorative foot reflexology massage.',
+          included: ['Rose mineral soak', 'Sugar exfoliation scrub', 'Heel smoothing treatment', 'Reflexology & gel polish']
+        },
+        {
+          id: 'n3',
+          name: 'Sculpted Soft Gel Extensions',
+          category: 'Nails',
+          duration: 90,
+          price: 7800,
+          popular: false,
+          desc: 'Lightweight, natural-feeling custom sculpted nail extensions with classic, French, or glazed finish.',
+          included: ['Nail prep & sizing', 'Full soft gel sculpting', 'Choice of colour or French tip', 'High-shine top coat']
+        },
+        {
+          id: 'b1',
+          name: 'Bridal Trial & Consultation',
+          category: 'Bridal',
+          duration: 120,
+          price: 15000,
+          popular: true,
+          desc: 'Private session with our senior bridal artist to design and test your dream wedding hair and makeup look.',
+          included: ['Full makeup trial', 'Hair architecture preview', 'Veil & jewellery placement', 'Skin-prep timeline plan']
+        },
+        {
+          id: 'b2',
+          name: 'Evening Glam & Hair Couture',
+          category: 'Bridal',
+          duration: 90,
+          price: 12500,
+          popular: false,
+          desc: 'Red-carpet soft glam makeup paired with Hollywood waves, sleek chignon, or textured updo.',
+          included: ['Radiant skin prep', 'Custom eye & lip look', 'Lash application', 'Signature hair styling']
+        },
+        {
+          id: 'p1',
+          name: 'Sheraton Gold Day Retreat',
+          category: 'Packages',
+          duration: 180,
+          price: 28900,
+          popular: true,
+          saveText: 'Save LKR 4,500',
+          desc: 'Our signature head-to-toe pamper package uniting facial radiance, hair therapy, and gel manicure.',
+          included: ['24K Gold Radiance Facial', 'Deep Scalp Ritual & Hair Spa', 'Luxury Gel Manicure', 'Complimentary herbal tea']
+        },
+        {
+          id: 'p2',
+          name: 'Bridal Glow Couture Bundle',
+          category: 'Packages',
+          duration: 210,
+          price: 36500,
+          popular: true,
+          saveText: 'Save LKR 6,000',
+          desc: 'Complete pre-wedding luminosity bundle preparing your hair, skin, and nails for the spotlight.',
+          included: ['Bridal Trial & Consultation', 'Hydra-Boost Deep Cleanse', 'Royal Spa Pedicure', 'Gel Manicure Finish']
+        },
+        {
+          id: 'p3',
+          name: 'Weekend Silk & Shine Package',
+          category: 'Packages',
+          duration: 135,
+          price: 14900,
+          popular: false,
+          saveText: 'Save LKR 2,800',
+          desc: 'An effortless refresh pairing our precision haircut, blowout, and luxury spa pedicure.',
+          included: ['Signature Haircut & Blowdry', 'Vitamin C Brightening Mask', 'Royal Spa Pedicure', 'Artisan coffee or mocktail']
+        }
+      ];
+
+      const state = {
+        category: 'All',
+        search: '',
+        sort: 'popular',
+        bagIds: loadBag()
+      };
+
+      function loadBag() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveBag() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bagIds));
+        } catch {}
+      }
+
+      function formatLKR(amount) {
+        return 'LKR ' + Number(amount || 0).toLocaleString('en-LK');
+      }
+
+      function formatDuration(mins) {
+        if (mins < 60) return mins + ' min';
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m === 0 ? `${h} hr${h > 1 ? 's' : ''}` : `${h} hr ${m} min`;
+      }
+
+      let toastTimer;
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function toggleBagItem(id) {
+        const srv = SERVICES.find(s => s.id === id);
+        if (!srv) return;
+        if (state.bagIds.includes(id)) {
+          state.bagIds = state.bagIds.filter(x => x !== id);
+          showToast(`Removed "${srv.name}" from bag`);
+        } else {
+          state.bagIds.push(id);
+          showToast(`Added "${srv.name}" to bag`);
+        }
+        saveBag();
+        updateBagBadge();
+        renderServices();
+        renderPackages();
+        renderBagDrawer();
+      }
+
+      function updateBagBadge() {
+        document.getElementById('bagCount').textContent = state.bagIds.length;
+      }
+
+      function renderFilters() {
+        const el = document.getElementById('filterPills');
+        el.innerHTML = CATEGORIES.map(cat => `
+          <button type="button" class="pill ${state.category === cat ? 'active' : ''}" data-cat="${cat}">
+            ${cat}
+          </button>
+        `).join('');
+
+        el.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.category = btn.getAttribute('data-cat');
+            renderFilters();
+            renderServices();
+          });
+        });
+      }
+
+      function getFilteredServices() {
+        const q = state.search.trim().toLowerCase();
+        let list = SERVICES.filter(s => {
+          const matchCat = state.category === 'All' || s.category === state.category;
+          const matchText = !q ||
+            s.name.toLowerCase().includes(q) ||
+            s.desc.toLowerCase().includes(q) ||
+            s.category.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
+
+        if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+        if (state.sort === 'duration') list.sort((a, b) => a.duration - b.duration);
+        if (state.sort === 'popular') list.sort((a, b) => Number(b.popular) - Number(a.popular));
+
+        return list;
+      }
+
+      function renderServices() {
+        const grid = document.getElementById('servicesGrid');
+        const list = getFilteredServices();
+        document.getElementById('resultsCount').textContent =
+          `Showing ${list.length} service${list.length === 1 ? '' : 's'}${state.category !== 'All' ? ` in ${state.category}` : ''}`;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-results">
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:8px;">No Treatments Found</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Try clearing your search or selecting another category.</p>
+              <button type="button" class="btn-outline" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          `;
+          document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            state.category = 'All';
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            renderFilters();
+            renderServices();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map(s => {
+          const inBag = state.bagIds.includes(s.id);
+          return `
+            <article class="service-card">
+              <div class="card-top">
+                <span class="cat-badge">${s.category}</span>
+                ${s.popular ? '<span class="popular-badge">Popular</span>' : ''}
+              </div>
+              <h3 class="service-name">${s.name}</h3>
+              <div class="service-duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${formatDuration(s.duration)}
+              </div>
+              <p class="service-desc">${s.desc}</p>
+              <div class="service-price-row">
+                <span class="price-label">Starting at</span>
+                <span class="service-price">${formatLKR(s.price)}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-outline" data-details="${s.id}">View Details</button>
+                <button type="button" class="btn-gradient ${inBag ? 'added' : ''}" data-bag="${s.id}">
+                  ${inBag ? '✓ In Bag' : 'Add to Bag'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-details]').forEach(btn => {
+          btn.addEventListener('click', () => openDetailsModal(btn.getAttribute('data-details')));
+        });
+        grid.querySelectorAll('[data-bag]').forEach(btn => {
+          btn.addEventListener('click', () => toggleBagItem(btn.getAttribute('data-bag')));
+        });
+      }
+
+      function renderPackages() {
+        const grid = document.getElementById('packagesGrid');
+        const packages = SERVICES.filter(s => s.category === 'Packages');
+        grid.innerHTML = packages.map(pkg => {
+          const inBag = state.bagIds.includes(pkg.id);
+          return `
+            <article class="package-card">
+              <span class="pkg-tag">Signature Bundle</span>
+              <h3 class="pkg-name">${pkg.name}</h3>
+              <p class="pkg-duration">${formatDuration(pkg.duration)} Total Experience</p>
+              <ul class="pkg-list">
+                ${pkg.included.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+              <div class="pkg-price-wrap">
+                <span class="pkg-price gold-gradient-text">${formatLKR(pkg.price)}</span>
+                <span class="pkg-save">${pkg.saveText || 'Bundle Value'}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-outline" data-pkg-details="${pkg.id}">View Details</button>
+                <button type="button" class="btn-gradient ${inBag ? 'added' : ''}" data-pkg-bag="${pkg.id}">
+                  ${inBag ? '✓ In Bag' : 'Add to Bag'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-pkg-details]').forEach(btn => {
+          btn.addEventListener('click', () => openDetailsModal(btn.getAttribute('data-pkg-details')));
+        });
+        grid.querySelectorAll('[data-pkg-bag]').forEach(btn => {
+          btn.addEventListener('click', () => toggleBagItem(btn.getAttribute('data-pkg-bag')));
+        });
+      }
+
+      function openDetailsModal(id) {
+        const s = SERVICES.find(item => item.id === id);
+        if (!s) return;
+        const inBag = state.bagIds.includes(s.id);
+        const body = document.getElementById('detailsModalBody');
+        body.innerHTML = `
+          <span class="cat-badge">${s.category}</span>
+          <h2 id="modalServiceName" class="gold-gradient-text" style="font-family:var(--font-serif);font-size:1.75rem;margin:12px 0 6px;line-height:1.2;">
+            ${s.name}
+          </h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
+            ${formatDuration(s.duration)} &nbsp;•&nbsp; <strong style="color:var(--gold-start);">${formatLKR(s.price)}</strong>
+          </p>
+          <p style="font-size:0.9rem;color:var(--text-main);line-height:1.6;">${s.desc}</p>
+          <div class="checklist-box">
+            <p class="checklist-title">What’s Included</p>
+            <ul class="checklist">
+              ${s.included.map(item => `<li><span class="check-icon">✓</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn-outline" style="padding:12px 20px;" id="modalCloseInnerBtn">Close</button>
+            <button type="button" class="btn-gradient ${inBag ? 'added' : ''}" style="padding:12px 24px;" id="modalAddBagBtn">
+              ${inBag ? 'Remove from Bag' : 'Add to Bag'}
+            </button>
+          </div>
+        `;
+        document.getElementById('modalCloseInnerBtn').addEventListener('click', closeDetailsModal);
+        document.getElementById('modalAddBagBtn').addEventListener('click', () => {
+          toggleBagItem(s.id);
+          openDetailsModal(s.id);
+        });
+        document.getElementById('detailsModal').classList.add('open');
+      }
+
+      function closeDetailsModal() {
+        document.getElementById('detailsModal').classList.remove('open');
+      }
+
+      function renderBagDrawer() {
+        const listEl = document.getElementById('bagItemsList');
+        const selected = SERVICES.filter(s => state.bagIds.includes(s.id));
+        const totalDuration = selected.reduce((sum, s) => sum + s.duration, 0);
+        const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
+
+        if (selected.length === 0) {
+          listEl.innerHTML = `
+            <div style="text-align:center;padding:48px 16px;color:var(--text-muted);">
+              <p style="font-family:var(--font-serif);font-size:1.15rem;color:var(--text-main);margin-bottom:6px;">Your Bag is Empty</p>
+              <p style="font-size:0.82rem;">Explore our signature menu and add treatments to build your custom salon visit.</p>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = selected.map(s => `
+            <div class="bag-item">
+              <div>
+                <p class="bag-item-name">${s.name}</p>
+                <p class="bag-item-meta">${formatDuration(s.duration)} &bull; <span style="color:var(--gold-start);font-weight:600;">${formatLKR(s.price)}</span></p>
+              </div>
+              <button type="button" class="bag-remove" data-remove="${s.id}">Remove</button>
+            </div>
+          `).join('');
+
+          listEl.querySelectorAll('[data-remove]').forEach(btn => {
+            btn.addEventListener('click', () => toggleBagItem(btn.getAttribute('data-remove')));
+          });
+        }
+
+        document.getElementById('bagTotalCount').textContent = selected.length;
+        document.getElementById('bagTotalDuration').textContent = totalDuration > 0 ? formatDuration(totalDuration) : '0 mins';
+        document.getElementById('bagTotalPrice').textContent = formatLKR(totalPrice);
+      }
+
+      function openBagDrawer() {
+        renderBagDrawer();
+        document.getElementById('bagDrawer').classList.add('open');
+      }
+
+      function closeBagDrawer() {
+        document.getElementById('bagDrawer').classList.remove('open');
+      }
+
+      function handleProceedToBook() {
+        const selected = SERVICES.filter(s => state.bagIds.includes(s.id));
+        if (selected.length === 0) {
+          showToast('Please add at least one service to your bag first.');
+          return;
+        }
+        const totalDuration = selected.reduce((sum, s) => sum + s.duration, 0);
+        const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
+
+        document.getElementById('confirmSummaryBox').innerHTML = `
+          <p class="checklist-title">Selected Services (${selected.length})</p>
+          <ul class="checklist" style="margin-bottom:12px;">
+            ${selected.map(s => `
+              <li style="justify-content:space-between;">
+                <span>${s.name}</span>
+                <strong style="color:var(--gold-start);white-space:nowrap;">${formatLKR(s.price)}</strong>
+              </li>
+            `).join('')}
+          </ul>
+          <div style="border-top:1px solid var(--border-gold);padding-top:10px;display:flex;justify-content:space-between;font-size:0.84rem;">
+            <span style="color:var(--text-muted);">Est. Duration: <strong style="color:var(--text-main);">${formatDuration(totalDuration)}</strong></span>
+            <strong style="color:var(--gold-start);">${formatLKR(totalPrice)}</strong>
+          </div>
+        `;
+
+        closeBagDrawer();
+        document.getElementById('bookConfirmModal').classList.add('open');
+      }
+
+      // Wire events
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderServices();
+      });
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderServices();
+      });
+      document.getElementById('openBagBtn').addEventListener('click', openBagDrawer);
+      document.getElementById('closeBagDrawer').addEventListener('click', closeBagDrawer);
+      document.getElementById('closeDetailsModal').addEventListener('click', closeDetailsModal);
+      document.getElementById('proceedToBookBtn').addEventListener('click', handleProceedToBook);
+
+      document.getElementById('closeConfirmModal').addEventListener('click', () => {
+        document.getElementById('bookConfirmModal').classList.remove('open');
+      });
+      document.getElementById('continueBrowsingBtn').addEventListener('click', () => {
+        document.getElementById('bookConfirmModal').classList.remove('open');
+      });
+      document.getElementById('clearAndDoneBtn').addEventListener('click', () => {
+        document.getElementById('bookConfirmModal').classList.remove('open');
+        showToast('Your Service Bag is saved for checkout.');
+      });
+
+      ['detailsModal', 'bagDrawer', 'bookConfirmModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) document.getElementById(id).classList.remove('open');
+        });
+      });
+
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      // Initial render
+      renderFilters();
+      renderServices();
+      renderPackages();
+      updateBagBadge();
+    })();
+  </script>
+
+  <!-- Christmas Snowfall Overlay -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+
+    <script>
+                // Festive Christmas Snowfall Generator
+        const snowContainer = document.getElementById('snow-container');
+        const totalSnowflakes = 55; // Increase for heavier snow, decrease for lighter snow
+
+        for (let i = 0; i < totalSnowflakes; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+
+            const size = Math.random() * 4 + 2; // Random size between 2px and 6px
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${Math.random() * 100}vw`; // Random horizontal position
+            flake.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2); // Soft translucency
+            flake.style.animationDuration = `${Math.random() * 6 + 6}s`; // Fall speed (6s to 12s)
+            flake.style.animationDelay = `-${Math.random() * 10}s`; // Starts immediately across the screen
+
+            snowContainer.appendChild(flake);
+        }
+    </script>
+</body>
+</html>
