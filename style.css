@@ -5,6 +5,11 @@
     box-sizing: border-box;
 }
 
+/* Smooth Downscaling for High-Resolution Photos on Desktop */
+img {
+    image-rendering: auto;
+}
+
 body {
     font-family: 'Montserrat', sans-serif;
     background-color: #111111;
@@ -258,9 +263,12 @@ body {
     overflow: hidden;
     transition: all 0.35s ease;
     border: 1px solid transparent;
+    cursor: pointer; /* Tells iOS Safari this card is interactive */
+    -webkit-tap-highlight-color: transparent; /* Removes Safari's default gray tap flash */
 }
 
 /* Yellow/Gold Highlight & Lift on Hover */
+.service-card.active,
 .service-card:hover {
     transform: translateY(-6px);
     background-color: #352e16; /* Subtle dark gold tint on lower card */
@@ -282,8 +290,9 @@ body {
     transition: transform 0.4s ease;
 }
 
+.service-card.active .service-img img,
 .service-card:hover .service-img img {
-    transform: scale(1.05);
+    transform: scale(1.05) translateZ(0);
 }
 
 /* Hover Overlay Text */
@@ -300,6 +309,7 @@ body {
     transition: opacity 0.35s ease;
 }
 
+.service-card.active .service-overlay,
 .service-card:hover .service-overlay {
     opacity: 1;
 }
@@ -376,7 +386,7 @@ body {
 }
 
 .gallery-item:hover img {
-    transform: scale(1.06);
+    transform: scale(1.06) translateZ(0);
 }
 
 /* Light Yellow Hover Tint & Text */
@@ -1156,6 +1166,7 @@ p {
     pointer-events: none;
     z-index: 99999;
     overflow: hidden;
+    contain: strict; /* Isolates snow repaints from the rest of the page */
 }
 
 
@@ -1164,7 +1175,7 @@ p {
     top: -15px;
     background-color: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    will-change: transform; /* Forces smooth hardware acceleration */
     animation: snowfall linear infinite;
 }
 
@@ -1183,27 +1194,25 @@ p {
 /* Diagonal Bottom-Left to Top-Right Santa Flight */
 .santa-rise-container {
     position: fixed;
-    bottom: -150px;
-    left: -260px; /* Starts off-screen at the bottom-left */
+    top: 0;
+    left: 0;
     z-index: 99998;
     pointer-events: none; /* Lets users click buttons & links right through it */
+    will-change: transform, opacity;
     animation: flyDiagonalPath 10s ease-in-out infinite;
 }
 
 .santa-rise-img {
     width: 240px; /* Adjust size of your Santa sleigh photo */
     height: auto;
-    display: block;
-    /* Tilts Santa upward at a ~16° angle to match the red flight line */
-    transform: rotate(-16deg);
-    filter: drop-shadow(0 6px 16px rgba(212, 175, 55, 0.55));
+    display: block;       /* Tilts Santa upward at a ~16° angle to match the red flight line */
+    filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.4));
 }
 
 /* Follows the diagonal red path from bottom-left to top-right */
 @keyframes flyDiagonalPath {
     0% {
-        bottom: -80px;
-        left: -260px;
+        transform: translate3d(-260px, 95vh, 0) rotate(-16deg);
         opacity: 0;
     }
     10% {
@@ -1213,8 +1222,7 @@ p {
         opacity: 1;
     }
     100% {
-        bottom: 92vh;   /* Ends near the top-right under the navigation bar */
-        left: 105vw;    /* Exits smoothly off the right edge */
+        transform: translate3d(105vw, 5vh, 0) rotate(-16deg);
         opacity: 0;
     }
 }
