@@ -1,0 +1,204 @@
+/* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --bg-void: #0e0e0e;
+      --bg-card: #161616;
+      --bg-elevated: #1e1e1e;
+      --border-gold: rgba(230, 194, 102, 0.22);
+      --border-gold-strong: rgba(241, 196, 83, 0.65);
+      --gold-start: #f1c453;
+      --peach-end: #e9966a;
+      --gradient-luxury: linear-gradient(135deg, #f1c453 0%, #edae5d 50%, #e9966a 100%);
+      --text-main: #f5f2eb;
+      --text-muted: #a69f91;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(241, 196, 83, 0.12), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 92% 85%, rgba(233, 150, 106, 0.08), transparent 70%);
+      background-attachment: fixed;
+    }
+
+    .font-serif-luxury {
+      font-family: var(--font-serif);
+    }
+
+    .gold-gradient-text {
+      background: var(--gradient-luxury);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .top-hairline {
+      height: 3px;
+      width: 100%;
+      background: var(--gradient-luxury);
+    }
+
+    .glass-nav {
+      background: rgba(14, 14, 14, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .luxury-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .luxury-card:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-gold-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-gradient {
+      background: var(--gradient-luxury);
+      color: #0e0e0e;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 26px rgba(241, 196, 83, 0.24);
+    }
+
+    .btn-gradient:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(241, 196, 83, 0.34);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--border-gold-strong);
+      color: var(--gold-start);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.25s ease;
+      background: rgba(22, 22, 22, 0.7);
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(241, 196, 83, 0.14);
+      transform: translateY(-2px);
+    }
+
+    /* Gold decorative photo frame */
+    .photo-frame-gold {
+      position: relative;
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(145deg, rgba(241, 196, 83, 0.12), rgba(22, 22, 22, 0.4));
+    }
+
+    /* Gallery hover zoom */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 14, 14, 0.85) 0%, rgba(14, 14, 14, 0.1) 55%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile menu transition */
+    #mobileMenu {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+
+    p {
+    font-weight: 550 !important;
+}
+
+/* Christmas Snowfall Effect */
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99999;
+    overflow: hidden;
+    contain: strict; /* Isolates snow repaints from the rest of the page */
+}
+
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    will-change: transform; /* Forces smooth hardware acceleration */
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(50vh) translateX(18px); /* Gentle side-to-side drift */
+    }
+    100% {
+        transform: translateY(105vh) translateX(-10px);
+    }
+}
