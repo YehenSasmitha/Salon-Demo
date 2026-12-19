@@ -24,12 +24,12 @@
 
         <nav id="navMenu">
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#services"><i class="fas fa-cut"></i> Services</a></li>
+                <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="#pricing"><i class="fas fa-tags"></i> Pricing</a></li>
+                <li><a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a></li>
             </ul>
         </nav>
     </header>
@@ -124,6 +124,7 @@
         </div>
 
         <div class="services-grid">
+
             <!-- Card 1 -->
             <div class="service-card">
                 <div class="service-img">
@@ -208,6 +209,11 @@
                 </div>
             </div>
         </div>
+
+        <!-- View More Services Button -->
+        <div class="view-more-wrapper">
+            <a href="login.html" class="btn btn-outline">VIEW MORE</a>
+        </div>
     </section>
 
         <!-- Gallery Section -->
@@ -267,6 +273,13 @@
                 </div>
             </div>
         </div>
+
+        <!-- View More Gallery Button -->
+        <div class="view-more-wrapper">
+            <a href="login.html" class="btn btn-outline">VIEW MORE</a>
+        </div>
+    </section>
+
     </section>
 
         <!-- Team Section -->
@@ -741,6 +754,29 @@
                 navMenu.classList.remove('open');
             });
         });
+
+    </script>
+
+    <script>
+                // View More / Show Less Toggle for Services & Gallery
+        function setupViewMore(buttonId, itemSelector) {
+            const btn = document.getElementById(buttonId);
+            const extraItems = document.querySelectorAll(itemSelector);
+            if (!btn) return;
+
+            btn.addEventListener('click', function() {
+                const isExpanded = btn.classList.toggle('expanded');
+
+                extraItems.forEach(item => {
+                    item.classList.toggle('show', isExpanded);
+                });
+
+                btn.textContent = isExpanded ? 'SHOW LESS' : 'VIEW MORE';
+            });
+        }
+
+        setupViewMore('viewMoreServicesBtn', '.extra-service');
+        setupViewMore('viewMoreGalleryBtn', '.extra-gallery');
 
     </script>
 
