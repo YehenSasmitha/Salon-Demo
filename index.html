@@ -14,7 +14,15 @@
     <!-- Navigation Bar -->
     <header class="navbar">
         <a href="#" class="logo">Ivy Beauty & Bubbles Sheraton</a>
-        <nav>
+
+        <!-- Hamburger Menu Button (Visible on Mobile Only) -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navMenu">
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -711,6 +719,27 @@
         // Close active card when tapping anywhere else on the page
         document.addEventListener('click', function() {
             serviceCards.forEach(c => c.classList.remove('active'));
+        });
+
+    </script>
+
+    <script>
+                // Mobile Hamburger Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+        const mobileLinks = document.querySelectorAll('.nav-links a');
+
+        hamburgerBtn.addEventListener('click', function() {
+            hamburgerBtn.classList.toggle('active');
+            navMenu.classList.toggle('open');
+        });
+
+        // Automatically close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburgerBtn.classList.remove('active');
+                navMenu.classList.remove('open');
+            });
         });
 
     </script>
