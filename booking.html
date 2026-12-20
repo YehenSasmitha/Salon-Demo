@@ -11,6 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
     rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style2.css">
 
 </head>
@@ -19,12 +20,39 @@
 
   <!-- HEADER / NAVIGATION -->
   <header class="navbar">
+
     <div class="nav-container">
-      <a href="#top" class="brand" id="brandLink">
+      <a href="index.html" class="brand" id="brandLink">
         <span class="brand-title">Ivy Beauty &amp; Bubbles</span>
         <span class="brand-sub">Sheraton Salon</span>
       </a>
-      <nav class="nav-tabs" aria-label="Primary Navigation">
+
+          <!-- Hamburger Menu Button (Visible on Mobile Only) -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+      <nav id="navMenu">
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="services.html"><i class="fas fa-cut"></i> Services</a></li>
+                <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="services.html"><i class="fas fa-tags"></i> Pricing</a></li>
+                <li><a href="#testimonials"><i class="fas fa-comments"></i> Testimonials</a></li>
+            </ul>
+          </nav>
+
+      
+        </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- ==================== VIEW 1: BOOK APPOINTMENT ==================== -->
+        <div class="booking-switch-row">
+    <nav class="nav-tabs" aria-label="Primary Navigation">
         <button type="button" class="nav-tab active" data-view="book" id="tabBook">
           Book Appointment
         </button>
@@ -32,11 +60,7 @@
           My Bookings <span class="badge" id="bookingsCountBadge">0</span>
         </button>
       </nav>
-    </div>
-  </header>
-
-  <main class="container" id="top">
-    <!-- ==================== VIEW 1: BOOK APPOINTMENT ==================== -->
+      </div>
     <section class="view active" id="viewBook">
       <div class="page-header">
         <div>
@@ -46,6 +70,7 @@
             Premium grooming experiences for women. Choose your signature treatments, preferred stylist, and a convenient time slot.
           </p>
         </div>
+         
         <div class="header-meta">
           <span class="meta-pill">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -53,7 +78,7 @@
           </span>
           <span class="meta-pill">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Open Daily: 9:00 AM – 7:00 PM
+            Open Daily: 9:00 AM – 00:00 PM
           </span>
         </div>
       </div>
@@ -129,13 +154,13 @@
             <form id="clientForm" class="form-grid" novalidate>
               <div class="form-group full">
                 <label class="form-label" for="clientName">Full Name <span class="req">*</span></label>
-                <input class="form-input" type="text" id="clientName" placeholder="e.g., Nethmi Perera" />
+                <input class="form-input" type="text" id="clientName" placeholder="e.g., Rachel Olivia" />
                 <span class="error-msg" id="errName"></span>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="clientPhone">Phone Number <span class="req">*</span></label>
-                <input class="form-input" type="tel" id="clientPhone" placeholder="e.g., 077 123 4567" />
+                <input class="form-input" type="tel" id="clientPhone" placeholder="e.g., +1 213 555 4567" />
                 <span class="error-msg" id="errPhone"></span>
               </div>
 
@@ -189,7 +214,7 @@
                 <p class="total-label">Total Price</p>
                 <p class="total-sub">Pay at salon after service</p>
               </div>
-              <span class="total-amount" id="summaryTotal">LKR 0</span>
+              <span class="total-amount" id="summaryTotal">$ 0</span>
             </div>
 
             <div class="inline-alert" id="summaryAlert"></div>
@@ -375,8 +400,8 @@
       }
 
       // Format helpers
-      function formatLKR(amount) {
-        return 'LKR ' + Number(amount).toLocaleString('en-LK');
+      function formatUSD(amount) {
+        return '$ ' + Number(amount).toLocaleString('en-US');
       }
 
       function formatDuration(mins) {
@@ -460,7 +485,7 @@
                 </span>
                 <div>
                   ${s.popular ? '<span class="popular-tag">Popular</span>' : ''}
-                  <span class="service-price">${formatLKR(s.price)}</span>
+                  <span class="service-price">${formatUSD(s.price)}</span>
                 </div>
               </div>
             </button>
@@ -583,7 +608,7 @@
                 <p class="summary-item-dur">${s.duration} min</p>
               </div>
               <div class="summary-item-right">
-                <span class="summary-item-price">${formatLKR(s.price)}</span>
+                <span class="summary-item-price">${formatUSD(s.price)}</span>
                 <button type="button" class="remove-btn" data-remove="${s.id}" title="Remove service">&times;</button>
               </div>
             </div>
@@ -603,7 +628,7 @@
         document.getElementById('summaryDate').textContent = `${dateObj.dayName}, ${dateObj.dayNum} ${dateObj.month}`;
         document.getElementById('summaryTime').textContent = state.selectedTime || 'Not selected';
         document.getElementById('summaryDuration').textContent = totalDuration > 0 ? formatDuration(totalDuration) : '0 min';
-        document.getElementById('summaryTotal').textContent = formatLKR(totalPrice);
+        document.getElementById('summaryTotal').textContent = formatUSD(totalPrice);
         document.getElementById('bookingsCountBadge').textContent = state.bookings.length;
       }
 
@@ -646,7 +671,7 @@
                 </p>
               </div>
               <div style="text-align:right;">
-                <p class="booking-total">${formatLKR(b.totalPrice)}</p>
+                <p class="booking-total">${formatUSD(b.totalPrice)}</p>
                 <p class="booking-meta">${formatDuration(b.totalDuration)}</p>
               </div>
             </div>
@@ -686,13 +711,13 @@
           ${booking.services.map(s => `
             <div class="receipt-row">
               <span>${s.name}</span>
-              <span style="color:#e5c158; font-weight:600;">${formatLKR(s.price)}</span>
+              <span style="color:#e5c158; font-weight:600;">${formatUSD(s.price)}</span>
             </div>
           `).join('')}
           <div class="receipt-divider"></div>
           <div class="receipt-row" style="font-size:0.95rem;">
             <strong style="color:#f5f5f5;">Total Estimated</strong>
-            <strong style="color:#e5c158; font-family:var(--font-serif);">${formatLKR(booking.totalPrice)}</strong>
+            <strong style="color:#e5c158; font-family:var(--font-serif);">${formatUSD(booking.totalPrice)}</strong>
           </div>
         `;
         document.getElementById('receiptModal').classList.add('open');
@@ -829,5 +854,27 @@
       renderSummary();
     })();
   </script>
+
+  
+    <script>
+                // Mobile Hamburger Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+        const mobileLinks = document.querySelectorAll('.nav-links a');
+
+        hamburgerBtn.addEventListener('click', function() {
+            hamburgerBtn.classList.toggle('active');
+            navMenu.classList.toggle('open');
+        });
+
+        // Automatically close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburgerBtn.classList.remove('active');
+                navMenu.classList.remove('open');
+            });
+        });
+
+    </script>
 </body>
 </html>

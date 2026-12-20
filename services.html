@@ -158,7 +158,7 @@
         </div>
         <div class="summary-total">
           <span>Total Price</span>
-          <strong class="gold-gradient-text" id="bagTotalPrice">LKR 0</strong>
+          <strong class="gold-gradient-text" id="bagTotalPrice">$ 0</strong>
         </div>
         <button type="button" class="btn-gradient" style="width:100%; padding:14px;" id="proceedToBookBtn">
           Proceed to Book
@@ -314,7 +314,7 @@
           duration: 180,
           price: 28900,
           popular: true,
-          saveText: 'Save LKR 4,500',
+          saveText: 'Save $ 4,500',
           desc: 'Our signature head-to-toe pamper package uniting facial radiance, hair therapy, and gel manicure.',
           included: ['24K Gold Radiance Facial', 'Deep Scalp Ritual & Hair Spa', 'Luxury Gel Manicure', 'Complimentary herbal tea']
         },
@@ -325,7 +325,7 @@
           duration: 210,
           price: 36500,
           popular: true,
-          saveText: 'Save LKR 6,000',
+          saveText: 'Save $ 6,000',
           desc: 'Complete pre-wedding luminosity bundle preparing your hair, skin, and nails for the spotlight.',
           included: ['Bridal Trial & Consultation', 'Hydra-Boost Deep Cleanse', 'Royal Spa Pedicure', 'Gel Manicure Finish']
         },
@@ -336,7 +336,7 @@
           duration: 135,
           price: 14900,
           popular: false,
-          saveText: 'Save LKR 2,800',
+          saveText: 'Save $ 2,800',
           desc: 'An effortless refresh pairing our precision haircut, blowout, and luxury spa pedicure.',
           included: ['Signature Haircut & Blowdry', 'Vitamin C Brightening Mask', 'Royal Spa Pedicure', 'Artisan coffee or mocktail']
         }
@@ -364,8 +364,8 @@
         } catch {}
       }
 
-      function formatLKR(amount) {
-        return 'LKR ' + Number(amount || 0).toLocaleString('en-LK');
+      function formatUSD(amount) {
+        return '$ ' + Number(amount || 0).toLocaleString('en-US');
       }
 
       function formatDuration(mins) {
@@ -481,7 +481,7 @@
               <p class="service-desc">${s.desc}</p>
               <div class="service-price-row">
                 <span class="price-label">Starting at</span>
-                <span class="service-price">${formatLKR(s.price)}</span>
+                <span class="service-price">${formatUSD(s.price)}</span>
               </div>
               <div class="card-actions">
                 <button type="button" class="btn-outline" data-details="${s.id}">View Details</button>
@@ -515,7 +515,7 @@
                 ${pkg.included.map(item => `<li>${item}</li>`).join('')}
               </ul>
               <div class="pkg-price-wrap">
-                <span class="pkg-price gold-gradient-text">${formatLKR(pkg.price)}</span>
+                <span class="pkg-price gold-gradient-text">${formatUSD(pkg.price)}</span>
                 <span class="pkg-save">${pkg.saveText || 'Bundle Value'}</span>
               </div>
               <div class="card-actions">
@@ -547,7 +547,7 @@
             ${s.name}
           </h2>
           <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
-            ${formatDuration(s.duration)} &nbsp;•&nbsp; <strong style="color:var(--gold-start);">${formatLKR(s.price)}</strong>
+            ${formatDuration(s.duration)} &nbsp;•&nbsp; <strong style="color:var(--gold-start);">${formatUSD(s.price)}</strong>
           </p>
           <p style="font-size:0.9rem;color:var(--text-main);line-height:1.6;">${s.desc}</p>
           <div class="checklist-box">
@@ -593,7 +593,7 @@
             <div class="bag-item">
               <div>
                 <p class="bag-item-name">${s.name}</p>
-                <p class="bag-item-meta">${formatDuration(s.duration)} &bull; <span style="color:var(--gold-start);font-weight:600;">${formatLKR(s.price)}</span></p>
+                <p class="bag-item-meta">${formatDuration(s.duration)} &bull; <span style="color:var(--gold-start);font-weight:600;">${formatUSD(s.price)}</span></p>
               </div>
               <button type="button" class="bag-remove" data-remove="${s.id}">Remove</button>
             </div>
@@ -606,7 +606,7 @@
 
         document.getElementById('bagTotalCount').textContent = selected.length;
         document.getElementById('bagTotalDuration').textContent = totalDuration > 0 ? formatDuration(totalDuration) : '0 mins';
-        document.getElementById('bagTotalPrice').textContent = formatLKR(totalPrice);
+        document.getElementById('bagTotalPrice').textContent = formatUSD(totalPrice);
       }
 
       function openBagDrawer() {
@@ -633,13 +633,13 @@
             ${selected.map(s => `
               <li style="justify-content:space-between;">
                 <span>${s.name}</span>
-                <strong style="color:var(--gold-start);white-space:nowrap;">${formatLKR(s.price)}</strong>
+                <strong style="color:var(--gold-start);white-space:nowrap;">${formatUSD(s.price)}</strong>
               </li>
             `).join('')}
           </ul>
           <div style="border-top:1px solid var(--border-gold);padding-top:10px;display:flex;justify-content:space-between;font-size:0.84rem;">
             <span style="color:var(--text-muted);">Est. Duration: <strong style="color:var(--text-main);">${formatDuration(totalDuration)}</strong></span>
-            <strong style="color:var(--gold-start);">${formatLKR(totalPrice)}</strong>
+            <strong style="color:var(--gold-start);">${formatUSD(totalPrice)}</strong>
           </div>
         `;
 
